@@ -15,10 +15,10 @@ Welcome to the BFDH wiki!
 Пример хранения данных в хэш-таблице
 
 `struct listnode {`
-    `int mach;`
-    `int time;`
-    `int id;`
-    `struct listnode *next;`
+`int mach;`
+`int time;`
+`int id;`
+`struct listnode *next;`
 `};`
 `struct listnode *hashtab[];`
 
