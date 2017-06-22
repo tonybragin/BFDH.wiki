@@ -14,49 +14,49 @@ Welcome to the BFDH wiki!
 
 Пример хранения данных в хэш-таблице
 
-struct listnode {
-    int mach;
-    int time;
-    int id;
-    struct listnode *next;
-};
-struct listnode *hashtab[];
+`struct listnode {`
+    `int mach;`
+    `int time;`
+    `int id;`
+    `struct listnode *next;`
+`};`
+`struct listnode *hashtab[];`
 
 Реализовать функцию поиска наилучшей задачи для вставки в расписание.
 
-struct listnode *lookup_insert(struct listnode **hashtab, int left_mach)
-{
-    struct listnode *node;
-    for (; left_mach > 0; left_mach--) {
-        node = hashtab_lookup(hashtab, left_mach);
-        if (node != NULL) {
-            return node;
-        }
-    }
-    return NULL;
-}
+`struct listnode *lookup_insert(struct listnode **hashtab, int left_mach)`
+`{`
+    `struct listnode *node;`
+    `for (; left_mach > 0; left_mach--) {`
+        `node = hashtab_lookup(hashtab, left_mach);`
+        `if (node != NULL) {`
+            `return node;`
+        `}`
+    `}`
+    `return NULL;`
+`}`
 
 Реализовать работу алгоритма двумерной упаковки прямоугольников.
 
-while (count > 0) {
-        left_mach = hash_size;
-        now_time += max_time;
-        max_time = 0;
-        now_mach = 0;
-        int f = 0;
-        while (f != 1) {
-            node = lookup_insert(hashtab, left_mach);
-            if (node != NULL) {
-                count--;
-             	  fprintf(schedule, "%d %d %d %d %d\n", node->id,now_time, now_time + node->time, now_mach, now_mach + 			  node->mach - 1);
-                if (node->time > max_time) max_time = node->time;
-                now_mach += node->mach;
-                left_mach = hash_size - now_mach;
-                hashtab_delete(hashtab, node->mach);
-            }
-            else f = 1;
-        }
-    }
+`while (count > 0) {`
+        `left_mach = hash_size;`
+        `now_time += max_time;`
+        `max_time = 0;`
+        `now_mach = 0;`
+        `int f = 0;`
+        `while (f != 1) {`
+            `node = lookup_insert(hashtab, left_mach);`
+            `if (node != NULL) {`
+                `count--;`
+             	  `fprintf(schedule, "%d %d %d %d %d\n", node->id,now_time, now_time + node->time, now_mach, now_mach + 			  node->mach - 1);`
+                `if (node->time > max_time) max_time = node->time;`
+                `now_mach += node->mach;`
+                `left_mach = hash_size - now_mach;`
+                `hashtab_delete(hashtab, node->mach);`
+            `}`
+            `else f = 1;`
+        `}`
+    `}`
 
 **Результат**
 
